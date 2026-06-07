@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: ./api/Dockerfile
+    working_dir: /workspace/api
+    command: sh -lc "pnpm install --frozen-lockfile && pnpm run dev"
+    ports:
+      - "8787:8787"
+    environment:
+      RUST_LOG: info
+    volumes:
+      - ./:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - api-node-modules:/workspace/api/node_modules
+
+  frontend:
+    build:
+      context: .
+      dockerfile: ./frontend/Dockerfile
+    working_dir: /workspace/frontend
+    # command: sh -lc "pnpm install && pnpm run dev --host 0.0.0.0 --port 3000"
+    ports:
+      - "3000:3000"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8787
+    volumes:
+      - ./:/workspace
+      - frontend-node-modules:/workspace/frontend/node_modules
+    depends_on:
+      - api
+
+volumes:
+  cargo-registry:
+  cargo-git:
+  api-node-modules:
+  frontend-node-modules:
