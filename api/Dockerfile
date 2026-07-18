@@ -23,6 +23,5 @@ RUN cargo install worker-build --locked
 RUN cargo install cargo-generate --locked
 
 ENV USER=api_sample
-ENV PATH=/usr/local/cargo/bin:${PATH}
 
 WORKDIR /workspace/api
