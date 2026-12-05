@@ -14,7 +14,7 @@ const DIGIT_CHAR_MAP: [(Digit, char); 9] = [
     (Digit::Nine, '9'),
 ];
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Cell {
     Blank,
     Digit(Digit),
@@ -41,15 +41,31 @@ pub enum CellParseError {
 }
 
 impl Cell {
-    fn as_char(&self) -> char {
+    pub fn as_char(&self) -> char {
         match self {
             Cell::Blank => BLANK_CHAR,
             Cell::Digit(digit) => digit.as_char(),
         }
     }
+
+    pub fn is_blank(&self) -> bool {
+        matches!(self, Cell::Blank)
+    }
 }
 
 impl Digit {
+    pub const ALL: [Digit; 9] = [
+            Digit::One,
+            Digit::Two,
+            Digit::Three,
+            Digit::Four,
+            Digit::Five,
+            Digit::Six,
+            Digit::Seven,
+            Digit::Eight,
+            Digit::Nine,
+        ];
+
     fn as_char(self) -> char {
         DIGIT_CHAR_MAP
             .iter()

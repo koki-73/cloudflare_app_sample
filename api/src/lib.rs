@@ -1,7 +1,8 @@
 use axum::{routing::get, Router};
 use tower_service::Service;
 use worker::*;
-mod model;
+mod value;
+mod service;
 
 fn router() -> Router {
     Router::new().route("/", get(root))
