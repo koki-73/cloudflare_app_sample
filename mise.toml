@@ -1,0 +1,22 @@
+[tools]
+node = "26.14.0"
+pnpm = "11.5.2"
+rust = { version = "1.96.1", components = ["clippy", "rustfmt", "rust-src"], targets = ["wasm32-unknown-unknown"] }
+"cargo:worker-build" = "0.9.0"
+
+[tasks.setup]
+description = "Install API dependencies"
+run = "pnpm --dir api install --frozen-lockfile"
+
+[tasks.dev]
+description = "Start the local Workers API"
+dir = "api"
+run = "pnpm dev"
+
+[tasks.test]
+description = "Run Rust tests"
+run = "cargo test --manifest-path api/Cargo.toml"
+
+[tasks.lint]
+description = "Lint Rust code, including tests"
+run = "cargo clippy --manifest-path api/Cargo.toml --all-targets --all-features"

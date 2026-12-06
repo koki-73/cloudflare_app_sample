@@ -1,4 +1,8 @@
-FROM rust:1.94.1-bookworm
+FROM node:26.14.0-bookworm-slim AS node
+
+FROM rust:1.96.1-bookworm
+
+COPY --from=node /usr/local/ /usr/local/
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends \
@@ -9,17 +13,12 @@ RUN apt-get update \
     libssl-dev \
   && rm -rf /var/lib/apt/lists/*
 
-RUN rustup target add wasm32-unknown-unknown
+RUN rustup target add wasm32-unknown-unknown \
+  && rustup component add clippy
 
-RUN curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
-  && apt-get update \
-  && apt-get install -y --no-install-recommends nodejs \
-  && rm -rf /var/lib/apt/lists/*
+RUN npm install --global pnpm@11.5.2
 
-RUN corepack enable \
-  && corepack prepare pnpm@latest --activate
-
-RUN cargo install worker-build --locked
+RUN cargo install worker-build --version 0.9.0 --locked
 RUN cargo install cargo-generate --locked
 
 ENV USER=api_sample
