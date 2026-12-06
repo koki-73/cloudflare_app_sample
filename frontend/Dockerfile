@@ -1,10 +1,9 @@
-FROM node:22-bookworm
+FROM node:26.14.0-bookworm
 
 RUN apt-get update \
   && apt-get install -y --no-install-recommends vim \
   && rm -rf /var/lib/apt/lists/*
 
-RUN corepack enable \
-  && corepack prepare pnpm@latest --activate
+RUN npm install --global pnpm@11.5.2
 
 WORKDIR /workspace/frontend

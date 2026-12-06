@@ -5,11 +5,15 @@
   "main": "index.js",
   "scripts": {
     "dev": "wrangler dev --local --ip 0.0.0.0 --port 8787",
+    "lint": "cargo clippy --all-targets --all-features",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "engines": {
+    "node": ">=26.14.0 <27"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -19,6 +23,6 @@
   },
   "type": "module",
   "devDependencies": {
-    "wrangler": "^4.98.0"
+    "wrangler": "^4.171.0"
   }
 }
