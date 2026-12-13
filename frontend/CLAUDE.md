@@ -4,21 +4,21 @@
 
 ## 技術スタック
 
-| 用途 | 採用 |
-| --- | --- |
-| 言語 | TypeScript 7(`tsc` はネイティブ版) |
-| UI | React 19 + React Compiler |
-| ビルド | Vite 8 + `@cloudflare/vite-plugin` v2(デプロイは `cf deploy`) |
-| ルーティング | TanStack Router(ファイルベース、`src/routes/`) |
-| サーバー状態 | TanStack Query |
-| 画面の状態 | `useReducer` + 純粋な reducer(必要になったら Zustand) |
-| エラーハンドリング | neverthrow(`Result` / `ResultAsync`) |
-| API レスポンスの検証 | Valibot |
-| UI コンポーネント | react-aria-components |
-| スタイル | Tailwind CSS v4 + tailwind-variants + tailwind-merge |
-| アイコン | lucide-react |
-| テスト | Vitest + Testing Library + happy-dom、API モックは MSW |
-| lint / format | oxlint(type-aware)/ oxfmt |
+| 用途                 | 採用                                                          |
+| -------------------- | ------------------------------------------------------------- |
+| 言語                 | TypeScript 7(`tsc` はネイティブ版)                            |
+| UI                   | React 19 + React Compiler                                     |
+| ビルド               | Vite 8 + `@cloudflare/vite-plugin` v2(デプロイは `cf deploy`) |
+| ルーティング         | TanStack Router(ファイルベース、`src/routes/`)                |
+| サーバー状態         | TanStack Query                                                |
+| 画面の状態           | `useReducer` + 純粋な reducer(必要になったら Zustand)         |
+| エラーハンドリング   | neverthrow(`Result` / `ResultAsync`)                          |
+| API レスポンスの検証 | Valibot                                                       |
+| UI コンポーネント    | react-aria-components                                         |
+| スタイル             | Tailwind CSS v4 + tailwind-variants + tailwind-merge          |
+| アイコン             | lucide-react                                                  |
+| テスト               | Vitest + Testing Library + happy-dom、API モックは MSW        |
+| lint / format        | oxlint(type-aware)/ oxfmt                                     |
 
 ## コマンド
 
