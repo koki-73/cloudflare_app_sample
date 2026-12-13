@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@plugin "tailwindcss-react-aria-components";
+
+/* ダークモードは <html class="dark"> で切り替える */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * デザイントークン
+ * コンポーネントでは生の色(zinc-500 など)ではなく、ここで定義した意味ベースの色を使う
+ */
+@theme {
+  --font-sans: "Inter", "Hiragino Sans", "Noto Sans JP", system-ui, sans-serif;
+
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-danger: var(--danger);
+  --color-danger-subtle: var(--danger-subtle);
+  --color-success: var(--success);
+}
+
+@layer base {
+  :root {
+    --surface: var(--color-white);
+    --surface-muted: var(--color-zinc-100);
+    --fg: var(--color-zinc-900);
+    --fg-muted: var(--color-zinc-500);
+    --border: var(--color-zinc-300);
+    --border-strong: var(--color-zinc-800);
+    --accent: var(--color-indigo-600);
+    --accent-fg: var(--color-white);
+    --accent-subtle: var(--color-indigo-100);
+    --danger: var(--color-red-600);
+    --danger-subtle: var(--color-red-100);
+    --success: var(--color-emerald-600);
+  }
+
+  .dark {
+    --surface: var(--color-zinc-900);
+    --surface-muted: var(--color-zinc-800);
+    --fg: var(--color-zinc-100);
+    --fg-muted: var(--color-zinc-400);
+    --border: var(--color-zinc-700);
+    --border-strong: var(--color-zinc-300);
+    --accent: var(--color-indigo-400);
+    --accent-fg: var(--color-zinc-950);
+    --accent-subtle: var(--color-indigo-950);
+    --danger: var(--color-red-400);
+    --danger-subtle: var(--color-red-950);
+    --success: var(--color-emerald-400);
+  }
+
+  body {
+    @apply bg-surface font-sans text-fg antialiased;
+  }
+}
