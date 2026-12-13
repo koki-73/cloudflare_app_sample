@@ -1,0 +1,21 @@
+# Git フック。`mise run setup` で有効になる
+pre-commit:
+  parallel: true
+  jobs:
+    - name: frontend-format
+      root: "frontend/"
+      glob: "*.{ts,tsx,js,jsx,json,jsonc,css,md}"
+      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+
+    - name: frontend-lint
+      root: "frontend/"
+      glob: "*.{ts,tsx}"
+      run: pnpm exec oxlint --type-aware {staged_files}
+
+    # 既存コードがまだ rustfmt 済みでないため、触ったファイルだけを整形する
+    - name: api-format
+      root: "api/"
+      glob: "*.rs"
+      run: rustfmt --edition 2021 {staged_files}
+      stage_fixed: true
