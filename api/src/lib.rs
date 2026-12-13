@@ -1,11 +1,16 @@
 use axum::{routing::get, Router};
 use tower_service::Service;
 use worker::*;
-mod value;
+
+mod handlers;
+mod http_response;
 mod service;
+mod value;
 
 fn router() -> Router {
-    Router::new().route("/", get(root))
+    Router::new()
+        .route("/", get(root))
+        .route("/health", get(handlers::health))
 }
 
 #[event(fetch)]
