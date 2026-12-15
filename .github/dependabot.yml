@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # ワークフローの actions はコミットハッシュで固定している。
+  # 新しいバージョンが出たらハッシュとコメントのタグを更新する PR を作る
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # 公開直後のリリースは取り込まない(差し替えや取り下げに備える)
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
