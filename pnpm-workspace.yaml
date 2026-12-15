@@ -1,4 +1,9 @@
+packages:
+  - api
+  - frontend
+
 allowBuilds:
   esbuild: true
   sharp: true
   workerd: true
+  lefthook: true

@@ -8,6 +8,10 @@ mod service;
 mod value;
 
 fn router() -> Router {
+    Router::new().nest("/api", api_router())
+}
+
+fn api_router() -> Router {
     Router::new()
         .route("/", get(root))
         .route("/health", get(handlers::health))

@@ -1,5 +1,9 @@
-frontend/node_modules
+node_modules
 target
 .wrangler
 .DS_Store
 .pnpm-store/
+dist
+coverage
+.tanstack
+.cloudflare
